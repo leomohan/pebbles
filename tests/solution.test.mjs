@@ -1,6 +1,16 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { CENTER, COLUMNS, SOLUTION, applyMove, createInitialBoard, isPlayable, playSolution } from "../solution.mjs";
+import {
+  CENTER,
+  COLUMNS,
+  OCTAGON_SOLUTION,
+  SOLUTION,
+  VARIANTS,
+  applyMove,
+  createInitialBoard,
+  isPlayable,
+  playSolution,
+} from "../solution.mjs";
 
 test("the English cross has 33 holes and starts with 32 marbles", () => {
   const board = createInitialBoard();
@@ -18,6 +28,20 @@ test("the English cross has 33 holes and starts with 32 marbles", () => {
 test("all 31 listed jumps are legal and finish with one marble at D4", () => {
   const finalBoard = playSolution();
   assert.equal(SOLUTION.length, 31);
+  assert.equal(finalBoard.size, 1);
+  assert.deepEqual([...finalBoard], [CENTER]);
+});
+
+test("the Octagon setup has 37 holes and solves its 29-marble start in 28 jumps", () => {
+  const initialBoard = createInitialBoard("octagon");
+  const finalBoard = playSolution("octagon");
+  assert.equal(VARIANTS.octagon.playableHoles.length, 37);
+  assert.equal(initialBoard.size, 29);
+  assert.deepEqual(
+    VARIANTS.octagon.playableHoles.filter((hole) => !initialBoard.has(hole)).sort(),
+    ["A3", "A5", "C1", "C7", "E1", "E7", "G3", "G5"],
+  );
+  assert.equal(OCTAGON_SOLUTION.length, 28);
   assert.equal(finalBoard.size, 1);
   assert.deepEqual([...finalBoard], [CENTER]);
 });

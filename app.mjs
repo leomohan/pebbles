@@ -1,26 +1,45 @@
-import { COLUMNS, BOARD_SIZE, CENTER, SOLUTION, createInitialBoard, applyMove } from "./solution.mjs";
+import {
+  COLUMNS,
+  BOARD_SIZE,
+  CENTER,
+  createInitialBoard,
+  applyMove,
+  getVariant,
+} from "./solution.mjs";
 
 const boardElement = document.querySelector("#board");
 const boardFrame = document.querySelector("#board-frame");
 const pegCount = document.querySelector("#peg-count");
 const moveCount = document.querySelector("#move-count");
+const moveTotal = document.querySelector("#move-total");
 const moveCountLabel = document.querySelector("#move-count-label");
 const marbleLabel = document.querySelector(".count-label");
 const moveList = document.querySelector("#move-list");
 const status = document.querySelector("#status");
+const boardEyebrow = document.querySelector("#board-eyebrow");
+const titlePrefix = document.querySelector("#title-prefix");
+const introCopy = document.querySelector("#intro-copy");
+const gameSection = document.querySelector("#game");
+const solutionSummary = document.querySelector("#solution-summary");
 const playButton = document.querySelector("#play");
 const playLabel = document.querySelector("#play-label");
 const resetButton = document.querySelector("#reset");
 const backButton = document.querySelector("#back");
 const forwardButton = document.querySelector("#forward");
 const speedSelect = document.querySelector("#speed");
+const variantLinks = [...document.querySelectorAll("[data-variant]")];
 
-let board = createInitialBoard();
+let variant = getVariant(readVariantFromHash());
+let board = createInitialBoard(variant);
 let step = 0;
 let playing = false;
 let transitioning = false;
 let playbackToken = 0;
 const holes = new Map();
+
+function readVariantFromHash() {
+  return window.location.hash.slice(1) === "octagon" ? "octagon" : "classic";
+}
 
 function coordinateLabel(move) {
   return `${move.from} jumps ${move.over} to ${move.to}`;
@@ -28,6 +47,7 @@ function coordinateLabel(move) {
 
 function makeBoard() {
   boardElement.innerHTML = "";
+  holes.clear();
   const corner = document.createElement("span");
   corner.className = "corner-label";
   corner.setAttribute("aria-hidden", "true");
@@ -51,7 +71,7 @@ function makeBoard() {
     for (const column of COLUMNS) {
       const coordinate = `${column}${row}`;
       const cell = document.createElement("div");
-      if (isPlayable(coordinate)) {
+      if (variant.playableHoles.includes(coordinate)) {
         cell.className = "hole";
         cell.dataset.hole = coordinate;
         cell.setAttribute("role", "img");
@@ -69,15 +89,9 @@ function makeBoard() {
   }
 }
 
-function isPlayable(coordinate) {
-  const column = COLUMNS.indexOf(coordinate[0]);
-  const row = Number(coordinate.slice(1));
-  return (column >= 2 && column <= 4) || (row >= 3 && row <= 5);
-}
-
 function makeMoveList() {
   moveList.innerHTML = "";
-  SOLUTION.forEach((move, index) => {
+  variant.solution.forEach((move, index) => {
     const item = document.createElement("li");
     const button = document.createElement("button");
     button.type = "button";
@@ -100,9 +114,10 @@ function makeMoveList() {
 function render() {
   pegCount.textContent = String(board.size);
   moveCount.textContent = String(step);
-  moveCountLabel.setAttribute("aria-label", `${step} of ${SOLUTION.length} jumps`);
+  moveTotal.textContent = String(variant.solution.length);
+  moveCountLabel.setAttribute("aria-label", `${step} of ${variant.solution.length} jumps`);
   marbleLabel.textContent = board.size === 1 ? "marble left" : "marbles left";
-  const activeMove = SOLUTION[Math.min(step, SOLUTION.length - 1)];
+  const activeMove = variant.solution[Math.min(step, variant.solution.length - 1)];
 
   for (const [coordinate, cell] of holes) {
     cell.classList.toggle("occupied", board.has(coordinate));
@@ -115,29 +130,29 @@ function render() {
   for (const button of moveList.querySelectorAll(".move-step")) {
     const moveNumber = Number(button.dataset.step);
     button.disabled = transitioning;
-    button.classList.toggle("is-current", moveNumber === Math.min(step + 1, SOLUTION.length));
+    button.classList.toggle("is-current", moveNumber === Math.min(step + 1, variant.solution.length));
     button.classList.toggle("is-complete", moveNumber <= step);
-    if (moveNumber === Math.min(step + 1, SOLUTION.length)) {
+    if (moveNumber === Math.min(step + 1, variant.solution.length)) {
       button.setAttribute("aria-current", "step");
     } else {
       button.removeAttribute("aria-current");
     }
   }
 
-  playLabel.textContent = playing ? "Pause" : step === SOLUTION.length ? "Play again" : "Play solution";
-  playButton.setAttribute("aria-label", playing ? "Pause solution" : "Play solution");
+  playLabel.textContent = playing ? "Pause" : step === variant.solution.length ? "Play again" : "Play solution";
+  playButton.setAttribute("aria-label", playing ? "Pause solution" : step === variant.solution.length ? "Play again" : "Play solution");
   playButton.querySelector(".play-icon").textContent = playing ? "Ⅱ" : "▶";
   playButton.disabled = transitioning;
   backButton.disabled = transitioning || step === 0;
-  forwardButton.disabled = transitioning || step === SOLUTION.length;
+  forwardButton.disabled = transitioning || step === variant.solution.length;
   resetButton.disabled = transitioning || (step === 0 && !playing);
   status.textContent = board.size === 1 && board.has(CENTER)
     ? "Solved: one marble remains at the center, D4."
     : playing
-      ? `Playing jump ${Math.min(step + 1, SOLUTION.length)} of ${SOLUTION.length}.`
+      ? `Playing jump ${Math.min(step + 1, variant.solution.length)} of ${variant.solution.length}.`
       : step === 0
-        ? "Ready when you are. The center hole is empty."
-        : `${step} of ${SOLUTION.length} jumps complete. Next: ${coordinateLabel(activeMove)}.`;
+        ? `Ready when you are. The goal is one marble at ${CENTER}.`
+        : `${step} of ${variant.solution.length} jumps complete. Next: ${coordinateLabel(activeMove)}.`;
 }
 
 function animateJump(move, backwards) {
@@ -147,6 +162,9 @@ function animateJump(move, backwards) {
   const targetCell = holes.get(destination);
   if (!sourceMarble || !targetCell) {
     throw new Error(`Cannot animate the jump from ${source} to ${destination}.`);
+  }
+  if (document.hidden || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return Promise.resolve();
   }
 
   const frameRect = boardFrame.getBoundingClientRect();
@@ -162,7 +180,7 @@ function animateJump(move, backwards) {
   sourceMarble.classList.add("in-flight");
   const dx = toRect.left - fromRect.left;
   const dy = toRect.top - fromRect.top;
-  const duration = matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : Number(speedSelect.value) * 0.62;
+  const duration = Number(speedSelect.value) * 0.62;
   const animation = flying.animate(
     [{ transform: "translate(0, 0) scale(1)" }, { transform: `translate(${dx}px, ${dy}px) scale(1.05)` }],
     { duration, easing: "cubic-bezier(.22,.75,.3,1)", fill: "forwards" },
@@ -175,13 +193,13 @@ function animateJump(move, backwards) {
 
 async function changeStep(direction) {
   if (transitioning) return;
-  const move = direction > 0 ? SOLUTION[step] : SOLUTION[step - 1];
+  const move = direction > 0 ? variant.solution[step] : variant.solution[step - 1];
   if (!move) return;
   transitioning = true;
   render();
   try {
     await animateJump(move, direction < 0);
-    board = direction > 0 ? applyMove(board, move) : reverseMove(board, move);
+    board = direction > 0 ? applyMove(board, move, variant) : reverseMove(board, move);
     step += direction;
   } finally {
     transitioning = false;
@@ -209,9 +227,9 @@ async function seek(target) {
 }
 
 async function runPlayback(token) {
-  while (playing && token === playbackToken && step < SOLUTION.length) {
+  while (playing && token === playbackToken && step < variant.solution.length) {
     await changeStep(1);
-    if (playing && token === playbackToken && step < SOLUTION.length) {
+    if (playing && token === playbackToken && step < variant.solution.length) {
       await new Promise((resolve) => window.setTimeout(resolve, Number(speedSelect.value)));
     }
   }
@@ -231,8 +249,8 @@ playButton.addEventListener("click", () => {
   if (playing) {
     stopPlayback();
   } else {
-    if (step === SOLUTION.length) {
-      board = createInitialBoard();
+    if (step === variant.solution.length) {
+      board = createInitialBoard(variant);
       step = 0;
     }
     playing = true;
@@ -246,6 +264,57 @@ resetButton.addEventListener("click", () => seek(0));
 backButton.addEventListener("click", () => changeStep(-1));
 forwardButton.addEventListener("click", () => changeStep(1));
 
+function updateVariantPresentation() {
+  boardEyebrow.textContent = variant.eyebrow;
+  titlePrefix.textContent = `${variant.title},`;
+  introCopy.textContent = variant.intro;
+  gameSection.setAttribute("aria-label", `Animated ${variant.label} peg solitaire solution`);
+  boardElement.setAttribute("aria-label", `${variant.label} board, rows 1 through 7 and columns A through G`);
+  const startingMarbles = createInitialBoard(variant).size;
+  const jumpCount = variant.solution.length;
+  solutionSummary.textContent = `A ${jumpCount}-jump finish. Each legal jump removes one marble, so ${jumpCount} jumps is the fewest possible from this ${startingMarbles}-marble start. The final marble lands at ${CENTER}, the center.`;
+  document.title = `${variant.label} — Pebbles`;
+  for (const link of variantLinks) {
+    if (link.dataset.variant === variant.key) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  }
+}
+
+function selectVariant(key) {
+  if (transitioning) {
+    window.setTimeout(() => selectVariant(key), 80);
+    return;
+  }
+  const nextVariant = getVariant(key);
+  if (nextVariant.key === variant.key) return;
+  playing = false;
+  playbackToken += 1;
+  variant = nextVariant;
+  board = createInitialBoard(variant);
+  step = 0;
+  updateVariantPresentation();
+  makeBoard();
+  makeMoveList();
+  render();
+}
+
+for (const link of variantLinks) {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    const key = link.dataset.variant;
+    if (window.location.hash !== `#${key}`) {
+      window.history.pushState(null, "", `#${key}`);
+    }
+    selectVariant(key);
+  });
+}
+
+window.addEventListener("hashchange", () => selectVariant(readVariantFromHash()));
+
+updateVariantPresentation();
 makeBoard();
 makeMoveList();
 render();

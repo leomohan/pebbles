@@ -4,35 +4,41 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#21150f">
-    <meta name="description" content="Follow an animated, 31-move solution to English peg solitaire.">
+    <meta name="description" content="Follow animated, step-by-step peg solitaire solutions.">
     <title>Pebbles — Peg solitaire, solved</title>
     <link rel="stylesheet" href="styles.css">
     <script type="module" src="app.mjs"></script>
   </head>
   <body>
     <header class="site-header">
-      <a class="wordmark" href="./" aria-label="Pebbles home">pebbles<span>.</span></a>
-      <p>One board. One marble. One perfect finish.</p>
+      <a class="home-button" href="https://www.leomohan.net" aria-label="Home — leomohan.net">
+        <span aria-hidden="true">⌂</span> Home
+      </a>
+      <a class="wordmark" href="#classic" aria-label="Pebbles Classic">pebbles<span>.</span></a>
+      <nav class="site-nav" aria-label="Choose a puzzle">
+        <a href="#classic" data-variant="classic" aria-current="page">Classic</a>
+        <a href="#octagon" data-variant="octagon">Octagon</a>
+      </nav>
     </header>
 
     <main>
       <section class="intro" aria-labelledby="page-title">
-        <p class="eyebrow">The English board</p>
-        <h1 id="page-title">Peg solitaire, <em>solved.</em></h1>
-        <p class="intro-copy">Start with the center empty. Follow the jumps and bring the last marble home.</p>
+        <p class="eyebrow" id="board-eyebrow">The English board</p>
+        <h1 id="page-title"><span id="title-prefix">Peg solitaire,</span> <em>solved.</em></h1>
+        <p class="intro-copy" id="intro-copy">Start with the center empty. Follow the jumps and bring the last marble home.</p>
       </section>
 
-      <section class="game" aria-label="Animated peg solitaire solution">
+      <section class="game" id="game" aria-label="Animated Classic peg solitaire solution">
         <div class="game-topline">
           <div class="marble-count" aria-live="polite">
             <span class="count-marble" aria-hidden="true"></span>
             <span><strong id="peg-count">32</strong> <span class="count-label">marbles left</span></span>
           </div>
-          <p class="move-count" id="move-count-label" aria-label="0 of 31 jumps"><span id="move-count">0</span><span aria-hidden="true"> / 31 jumps</span></p>
+          <p class="move-count" id="move-count-label" aria-label="0 of 31 jumps"><span id="move-count">0</span><span aria-hidden="true"> / <span id="move-total">31</span> jumps</span></p>
         </div>
 
         <div class="board-frame" id="board-frame">
-          <div class="board-labels" id="board" role="group" aria-label="Peg solitaire board, rows 1 through 7 and columns A through G"></div>
+          <div class="board-labels" id="board" role="group" aria-label="Classic board, rows 1 through 7 and columns A through G"></div>
         </div>
 
         <div class="controls" aria-label="Solution playback controls">
@@ -74,7 +80,7 @@
 
       <aside class="note" aria-label="About this solution">
         <span class="note-mark" aria-hidden="true">✳</span>
-        <p><strong>A 31-jump finish.</strong> Each legal jump removes one marble, so 31 jumps is the fewest possible from this 32-marble start. The final marble lands at <strong>D4</strong>, the center.</p>
+        <p id="solution-summary"><strong>A 31-jump finish.</strong> Each legal jump removes one marble, so 31 jumps is the fewest possible from this 32-marble start. The final marble lands at <strong>D4</strong>, the center.</p>
       </aside>
     </main>
 
