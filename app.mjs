@@ -38,7 +38,8 @@ let playbackToken = 0;
 const holes = new Map();
 
 function readVariantFromHash() {
-  return window.location.hash.slice(1) === "octagon" ? "octagon" : "classic";
+  const key = window.location.hash.slice(1);
+  return key === "octagon" || key === "square" ? key : "classic";
 }
 
 function coordinateLabel(move) {

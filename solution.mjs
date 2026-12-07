@@ -22,8 +22,18 @@ const OCTAGON_STEPS = [
   ["F2", "D2"], ["D1", "D3"], ["D3", "D5"], ["D6", "D4"],
 ];
 
+const SQUARE_STEPS = [
+  ["C3", "C1"], ["C5", "C3"], ["E5", "E7"], ["E3", "G3"],
+  ["E4", "G4"], ["F6", "F4"], ["C6", "E6"], ["E7", "E5"],
+  ["D5", "F5"], ["F5", "F3"], ["G3", "E3"], ["D3", "F3"],
+  ["F2", "F4"], ["E2", "C2"], ["B2", "D2"], ["G4", "E4"],
+  ["E4", "C4"], ["C4", "A4"], ["B6", "B4"], ["A4", "C4"],
+  ["C4", "C2"], ["C1", "C3"], ["B3", "D3"], ["D2", "D4"],
+];
+
 export const CLASSIC_SOLUTION = makeSolution(CLASSIC_STEPS);
 export const OCTAGON_SOLUTION = makeSolution(OCTAGON_STEPS);
+export const SQUARE_SOLUTION = makeSolution(SQUARE_STEPS);
 export const SOLUTION = CLASSIC_SOLUTION;
 
 const CLASSIC_HOLES = makeHoles((column, row) => (
@@ -55,6 +65,16 @@ export const VARIANTS = {
     playableHoles: OCTAGON_HOLES,
     emptyHoles: ["C1", "E1", "A3", "G3", "A5", "G5", "C7", "E7"],
     solution: OCTAGON_SOLUTION,
+  },
+  square: {
+    key: "square",
+    label: "Square",
+    title: "Square solitaire",
+    eyebrow: "The Square board",
+    intro: "Start with a solid 5-by-5 block of marbles. Follow the jumps to leave one at the center.",
+    playableHoles: OCTAGON_HOLES,
+    emptyHoles: ["C1", "D1", "E1", "A3", "G3", "A4", "G4", "A5", "G5", "C7", "D7", "E7"],
+    solution: SQUARE_SOLUTION,
   },
 };
 
