@@ -31,9 +31,19 @@ const SQUARE_STEPS = [
   ["C4", "C2"], ["C1", "C3"], ["B3", "D3"], ["D2", "D4"],
 ];
 
+const GALAXY_STEPS = [
+  ["C3", "A3"], ["C1", "E1"], ["G3", "G5"], ["D3", "F3"],
+  ["E2", "C2"], ["C6", "E6"], ["D5", "B5"], ["E7", "C7"],
+  ["E5", "E3"], ["A5", "C5"], ["C4", "C6"], ["C7", "C5"],
+  ["A4", "C4"], ["C5", "C3"], ["G5", "E5"], ["E6", "E4"],
+  ["E4", "E2"], ["E1", "E3"], ["F3", "D3"], ["D3", "B3"],
+  ["A3", "C3"], ["C2", "C4"], ["C4", "E4"], ["F4", "D4"],
+];
+
 export const CLASSIC_SOLUTION = makeSolution(CLASSIC_STEPS);
 export const OCTAGON_SOLUTION = makeSolution(OCTAGON_STEPS);
 export const SQUARE_SOLUTION = makeSolution(SQUARE_STEPS);
+export const GALAXY_SOLUTION = makeSolution(GALAXY_STEPS);
 export const SOLUTION = CLASSIC_SOLUTION;
 
 const CLASSIC_HOLES = makeHoles((column, row) => (
@@ -44,6 +54,11 @@ const OCTAGON_HOLES = makeHoles((column, row) => {
   if (row === 2 || row === 6) return column >= 1 && column <= 5;
   return true;
 });
+const GALAXY_HOLES = makeHoles((column, row) => (
+  (row === 1 || row === 2 || row === 6 || row === 7)
+    ? column >= 2 && column <= 4
+    : true
+));
 
 export const VARIANTS = {
   classic: {
@@ -75,6 +90,16 @@ export const VARIANTS = {
     playableHoles: OCTAGON_HOLES,
     emptyHoles: ["C1", "D1", "E1", "A3", "G3", "A4", "G4", "A5", "G5", "C7", "D7", "E7"],
     solution: SQUARE_SOLUTION,
+  },
+  galaxy: {
+    key: "galaxy",
+    label: "Galaxy",
+    title: "Galaxy solitaire",
+    eyebrow: "The Galaxy board",
+    intro: "Start with eight open holes. Follow the jumps to leave one marble at the center.",
+    playableHoles: GALAXY_HOLES,
+    emptyHoles: ["E1", "C2", "A3", "F3", "B5", "G5", "E6", "C7"],
+    solution: GALAXY_SOLUTION,
   },
 };
 
