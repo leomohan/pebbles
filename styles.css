@@ -109,7 +109,7 @@ h1 em { color: var(--mint); font-weight: 400; }
   box-shadow: 0 18px 42px rgba(0,0,0,.32), inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 -8px 18px rgba(32, 18, 89, .26);
 }
 
-.board-labels { display: grid; grid-template-columns: minmax(12px, .34fr) repeat(7, minmax(0, 1fr)); gap: clamp(3px, 1vw, 9px); align-items: center; }
+.board-labels { display: grid; grid-template-columns: minmax(12px, .34fr) repeat(var(--board-columns, 7), minmax(0, 1fr)); gap: clamp(3px, 1vw, 9px); align-items: center; }
 .corner-label { aspect-ratio: 1; }
 .column-label, .row-label { color: rgba(255, 255, 255, .92); font-family: Georgia, serif; font-size: clamp(.62rem, 1.9vw, .85rem); text-align: center; text-shadow: 0 1px 3px rgba(20, 13, 57, .6); }
 .row-label { display: grid; place-items: center; }
@@ -204,7 +204,7 @@ footer { padding: 0 0 28px; text-align: center; }
   .intro { margin: 48px auto 29px; }
   .intro-copy { max-width: 340px; font-size: .88rem; }
   .board-frame { padding: 12px 9px; border-radius: 9px; }
-  .board-labels { grid-template-columns: minmax(10px, .3fr) repeat(7, minmax(0, 1fr)); gap: 4px; }
+  .board-labels { grid-template-columns: minmax(10px, .3fr) repeat(var(--board-columns, 7), minmax(0, 1fr)); gap: 4px; }
   .controls { grid-template-columns: auto 1fr auto; gap: 7px; }
   .step-controls { justify-content: center; gap: 6px; }
   .control-button { min-height: 39px; padding-inline: 9px; font-size: .7rem; }
