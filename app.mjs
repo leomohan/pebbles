@@ -1,7 +1,4 @@
 import {
-  COLUMNS,
-  BOARD_SIZE,
-  CENTER,
   createInitialBoard,
   applyMove,
   getVariant,
@@ -39,7 +36,10 @@ const holes = new Map();
 
 function readVariantFromHash() {
   const key = window.location.hash.slice(1);
-  return ["octagon", "square", "galaxy", "diamond", "skull"].includes(key) ? key : "classic";
+  return [
+    "octagon", "square", "galaxy", "diamond", "skull", "arrow", "pyramid", "plus", "cross",
+    "french", "german", "asymmetric",
+  ].includes(key) ? key : "classic";
 }
 
 function coordinateLabel(move) {
@@ -49,12 +49,14 @@ function coordinateLabel(move) {
 function makeBoard() {
   boardElement.innerHTML = "";
   holes.clear();
+  const { columns, boardSize } = variant;
+  boardElement.style.setProperty("--board-columns", columns.length);
   const corner = document.createElement("span");
   corner.className = "corner-label";
   corner.setAttribute("aria-hidden", "true");
   boardElement.append(corner);
 
-  for (const column of COLUMNS) {
+  for (const column of columns) {
     const label = document.createElement("span");
     label.className = "column-label";
     label.textContent = column;
@@ -62,14 +64,14 @@ function makeBoard() {
     boardElement.append(label);
   }
 
-  for (let row = 1; row <= BOARD_SIZE; row += 1) {
+  for (let row = 1; row <= boardSize; row += 1) {
     const rowLabel = document.createElement("span");
     rowLabel.className = "row-label";
     rowLabel.textContent = row;
     rowLabel.setAttribute("aria-hidden", "true");
     boardElement.append(rowLabel);
 
-    for (const column of COLUMNS) {
+    for (const column of columns) {
       const coordinate = `${column}${row}`;
       const cell = document.createElement("div");
       if (variant.playableHoles.includes(coordinate)) {
@@ -154,12 +156,12 @@ function render() {
   backButton.disabled = transitioning || step === 0;
   forwardButton.disabled = transitioning || step === variant.solution.length;
   resetButton.disabled = transitioning || (step === 0 && !playing);
-  status.textContent = board.size === 1 && board.has(CENTER)
-    ? "Solved: one marble remains at the center, D4."
+  status.textContent = board.size === 1 && board.has(variant.target)
+    ? `Solved: one marble remains at ${variant.target}, ${variant.targetLabel}.`
     : playing
       ? `Playing jump ${Math.min(step + 1, variant.solution.length)} of ${variant.solution.length}.`
       : step === 0
-        ? `Ready when you are. The goal is one marble at ${CENTER}.`
+        ? `Ready when you are. The goal is one marble at ${variant.target}, ${variant.targetLabel}.`
         : `${step} of ${variant.solution.length} jumps complete. Next: ${coordinateLabel(activeMove)}.`;
 }
 
@@ -277,10 +279,13 @@ function updateVariantPresentation() {
   titlePrefix.textContent = `${variant.title},`;
   introCopy.textContent = variant.intro;
   gameSection.setAttribute("aria-label", `Animated ${variant.label} peg solitaire solution`);
-  boardElement.setAttribute("aria-label", `${variant.label} board, rows 1 through 7 and columns A through G`);
+  boardElement.setAttribute(
+    "aria-label",
+    `${variant.label} board, rows 1 through ${variant.boardSize} and columns ${variant.columns[0]} through ${variant.columns.at(-1)}`,
+  );
   const startingMarbles = createInitialBoard(variant).size;
   const jumpCount = variant.solution.length;
-  solutionSummary.textContent = `A ${jumpCount}-jump finish. Each legal jump removes one marble, so ${jumpCount} jumps is the fewest possible from this ${startingMarbles}-marble start. The final marble lands at ${CENTER}, the center.`;
+  solutionSummary.textContent = `A ${jumpCount}-jump finish. Each legal jump removes one marble, so ${jumpCount} jumps is the fewest possible from this ${startingMarbles}-marble start. The final marble lands at ${variant.target}, ${variant.targetLabel}.`;
   document.title = `${variant.label} — Pebbles`;
   for (const link of variantLinks) {
     if (link.dataset.variant === variant.key) {
