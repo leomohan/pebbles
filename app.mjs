@@ -50,6 +50,7 @@ function makeBoard() {
   boardElement.innerHTML = "";
   holes.clear();
   const { columns, boardSize } = variant;
+  boardElement.dataset.variant = variant.key;
   boardElement.style.setProperty("--board-columns", columns.length);
   const corner = document.createElement("span");
   corner.className = "corner-label";
