@@ -155,6 +155,14 @@ const PLUS_HOLES = [
   "C5", "D5", "E5", "F5",
 ];
 const CROSS_HOLES = ["D2", "C3", "D3", "E3", "F3", "D4", "D5"];
+const PYRAMID_HOLES = [
+  "D1",
+  "D2", "E2",
+  "C3", "D3", "E3",
+  "B4", "C4", "D4", "E4", "F4",
+  "A5", "B5", "C5", "D5", "E5", "F5", "G5",
+  "C6", "E6",
+];
 const FRENCH_HOLES = makeHoles(STANDARD_COLUMNS, STANDARD_BOARD_SIZE, (column, row) => {
   if (row === 1 || row === 7) return column >= 2 && column <= 4;
   if (row === 2 || row === 6) return column >= 1 && column <= 5;
@@ -249,12 +257,8 @@ export const VARIANTS = {
     title: "Pyramid solitaire",
     eyebrow: "The Pyramid board",
     intro: "Follow 15 jumps to finish with one marble at D4.",
-    playableHoles: CLASSIC_HOLES,
-    emptyHoles: [
-      "C1", "D1", "E1", "C2", "E2",
-      "A3", "B3", "F3", "G3", "A4", "G4",
-      "C6", "D6", "E6", "C7", "D7", "E7",
-    ],
+    playableHoles: PYRAMID_HOLES,
+    emptyHoles: ["D1", "E2", "C6", "E6"],
     solution: PYRAMID_SOLUTION,
   },
   plus: {
