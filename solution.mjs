@@ -58,12 +58,28 @@ const SKULL_STEPS = [
   ["C7", "E7"], ["E7", "E5"], ["F5", "D5"], ["D6", "D4"],
 ];
 
+const ARROW_STEPS = [
+  ["C2", "C4"], ["E2", "E4"], ["C7", "C5"], ["C5", "C3"],
+  ["C3", "E3"], ["D1", "D3"], ["E3", "C3"], ["B3", "D3"],
+  ["D4", "D2"], ["E6", "C6"], ["E7", "C7"], ["C7", "C5"],
+  ["C5", "E5"], ["E5", "E3"], ["F3", "D3"], ["D2", "D4"],
+];
+
+const PYRAMID_STEPS = [
+  ["D3", "D1"], ["C4", "C6"], ["E4", "E6"], ["A5", "C5"],
+  ["D5", "D3"], ["G5", "E5"], ["C6", "C4"], ["B4", "D4"],
+  ["D4", "D2"], ["D1", "D3"], ["E6", "E4"], ["E4", "E2"],
+  ["C3", "E3"], ["E2", "E4"], ["F4", "D4"],
+];
+
 export const CLASSIC_SOLUTION = makeSolution(CLASSIC_STEPS);
 export const OCTAGON_SOLUTION = makeSolution(OCTAGON_STEPS);
 export const SQUARE_SOLUTION = makeSolution(SQUARE_STEPS);
 export const GALAXY_SOLUTION = makeSolution(GALAXY_STEPS);
 export const DIAMOND_SOLUTION = makeSolution(DIAMOND_STEPS);
 export const SKULL_SOLUTION = makeSolution(SKULL_STEPS);
+export const ARROW_SOLUTION = makeSolution(ARROW_STEPS);
+export const PYRAMID_SOLUTION = makeSolution(PYRAMID_STEPS);
 export const SOLUTION = CLASSIC_SOLUTION;
 
 const CLASSIC_HOLES = makeHoles((column, row) => (
@@ -140,6 +156,34 @@ export const VARIANTS = {
     playableHoles: GALAXY_HOLES,
     emptyHoles: ["A3", "A4", "A5", "C4", "E4", "G3", "G4", "G5"],
     solution: SKULL_SOLUTION,
+  },
+  arrow: {
+    key: "arrow",
+    label: "Arrow",
+    title: "Arrow solitaire",
+    eyebrow: "The Arrow board",
+    intro: "Follow 16 jumps to finish with one marble at D4.",
+    playableHoles: CLASSIC_HOLES,
+    emptyHoles: [
+      "C1", "E1", "A3", "G3",
+      "A4", "B4", "C4", "E4", "F4", "G4",
+      "A5", "B5", "C5", "E5", "F5", "G5",
+    ],
+    solution: ARROW_SOLUTION,
+  },
+  pyramid: {
+    key: "pyramid",
+    label: "Pyramid",
+    title: "Pyramid solitaire",
+    eyebrow: "The Pyramid board",
+    intro: "Follow 15 jumps to finish with one marble at D4.",
+    playableHoles: CLASSIC_HOLES,
+    emptyHoles: [
+      "C1", "D1", "E1", "C2", "E2",
+      "A3", "B3", "F3", "G3", "A4", "G4",
+      "C6", "D6", "E6", "C7", "D7", "E7",
+    ],
+    solution: PYRAMID_SOLUTION,
   },
 };
 
