@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   CENTER,
   COLUMNS,
+  GALAXY_SOLUTION,
   OCTAGON_SOLUTION,
   SQUARE_SOLUTION,
   SOLUTION,
@@ -57,6 +58,20 @@ test("the Square setup has 25 marbles and solves in 24 jumps at the center", () 
     ["A3", "A4", "A5", "C1", "C7", "D1", "D7", "E1", "E7", "G3", "G4", "G5"],
   );
   assert.equal(SQUARE_SOLUTION.length, 24);
+  assert.equal(finalBoard.size, 1);
+  assert.deepEqual([...finalBoard], [CENTER]);
+});
+
+test("the Galaxy setup has 33 holes and solves its 25-marble start in 24 jumps", () => {
+  const initialBoard = createInitialBoard("galaxy");
+  const finalBoard = playSolution("galaxy");
+  assert.equal(VARIANTS.galaxy.playableHoles.length, 33);
+  assert.equal(initialBoard.size, 25);
+  assert.deepEqual(
+    VARIANTS.galaxy.playableHoles.filter((hole) => !initialBoard.has(hole)).sort(),
+    ["A3", "B5", "C2", "C7", "E1", "E6", "F3", "G5"],
+  );
+  assert.equal(GALAXY_SOLUTION.length, 24);
   assert.equal(finalBoard.size, 1);
   assert.deepEqual([...finalBoard], [CENTER]);
 });
