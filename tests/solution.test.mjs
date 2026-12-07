@@ -4,9 +4,11 @@ import {
   ARROW_SOLUTION,
   CENTER,
   COLUMNS,
+  CROSS_SOLUTION,
   DIAMOND_SOLUTION,
   GALAXY_SOLUTION,
   OCTAGON_SOLUTION,
+  PLUS_SOLUTION,
   PYRAMID_SOLUTION,
   SKULL_SOLUTION,
   SQUARE_SOLUTION,
@@ -132,6 +134,34 @@ test("the Pyramid setup solves its 16-marble start in 15 jumps", () => {
     ["A3", "A4", "B3", "C1", "C2", "C6", "C7", "D1", "D6", "D7", "E1", "E2", "E6", "E7", "F3", "G3", "G4"],
   );
   assert.equal(PYRAMID_SOLUTION.length, 15);
+  assert.equal(finalBoard.size, 1);
+  assert.deepEqual([...finalBoard], [CENTER]);
+});
+
+test("the Plus setup solves its 10-marble start in 9 jumps", () => {
+  const initialBoard = createInitialBoard("plus");
+  const finalBoard = playSolution("plus");
+  assert.equal(VARIANTS.plus.playableHoles.length, 33);
+  assert.equal(initialBoard.size, 10);
+  assert.deepEqual(
+    VARIANTS.plus.playableHoles.filter((hole) => !initialBoard.has(hole)).sort(),
+    ["A3", "A4", "A5", "B3", "B5", "C1", "C2", "C5", "C6", "C7", "D1", "D6", "D7", "E1", "E2", "E5", "E6", "E7", "F3", "F5", "G3", "G4", "G5"],
+  );
+  assert.equal(PLUS_SOLUTION.length, 9);
+  assert.equal(finalBoard.size, 1);
+  assert.deepEqual([...finalBoard], [CENTER]);
+});
+
+test("the Cross setup solves its 6-marble start in 5 jumps", () => {
+  const initialBoard = createInitialBoard("cross");
+  const finalBoard = playSolution("cross");
+  assert.equal(VARIANTS.cross.playableHoles.length, 33);
+  assert.equal(initialBoard.size, 6);
+  assert.deepEqual(
+    VARIANTS.cross.playableHoles.filter((hole) => !initialBoard.has(hole)).sort(),
+    ["A3", "A4", "A5", "B3", "B4", "B5", "C1", "C2", "C4", "C5", "C6", "C7", "D1", "D6", "D7", "E1", "E2", "E4", "E5", "E6", "E7", "F3", "F4", "F5", "G3", "G4", "G5"],
+  );
+  assert.equal(CROSS_SOLUTION.length, 5);
   assert.equal(finalBoard.size, 1);
   assert.deepEqual([...finalBoard], [CENTER]);
 });

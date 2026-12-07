@@ -72,6 +72,17 @@ const PYRAMID_STEPS = [
   ["C3", "E3"], ["E2", "E4"], ["F4", "D4"],
 ];
 
+const PLUS_STEPS = [
+  ["C3", "C5"], ["D3", "F3"], ["F3", "F5"], ["E4", "C4"],
+  ["B4", "D4"], ["C5", "E5"], ["F5", "D5"], ["D5", "D3"],
+  ["D2", "D4"],
+];
+
+const CROSS_STEPS = [
+  ["D3", "F3"], ["D5", "D3"], ["C3", "E3"], ["F3", "D3"],
+  ["D2", "D4"],
+];
+
 export const CLASSIC_SOLUTION = makeSolution(CLASSIC_STEPS);
 export const OCTAGON_SOLUTION = makeSolution(OCTAGON_STEPS);
 export const SQUARE_SOLUTION = makeSolution(SQUARE_STEPS);
@@ -80,6 +91,8 @@ export const DIAMOND_SOLUTION = makeSolution(DIAMOND_STEPS);
 export const SKULL_SOLUTION = makeSolution(SKULL_STEPS);
 export const ARROW_SOLUTION = makeSolution(ARROW_STEPS);
 export const PYRAMID_SOLUTION = makeSolution(PYRAMID_STEPS);
+export const PLUS_SOLUTION = makeSolution(PLUS_STEPS);
+export const CROSS_SOLUTION = makeSolution(CROSS_STEPS);
 export const SOLUTION = CLASSIC_SOLUTION;
 
 const CLASSIC_HOLES = makeHoles((column, row) => (
@@ -184,6 +197,37 @@ export const VARIANTS = {
       "C6", "D6", "E6", "C7", "D7", "E7",
     ],
     solution: PYRAMID_SOLUTION,
+  },
+  plus: {
+    key: "plus",
+    label: "Plus",
+    title: "Plus solitaire",
+    eyebrow: "The Plus board",
+    intro: "Follow 9 jumps to finish with one marble at D4.",
+    playableHoles: CLASSIC_HOLES,
+    emptyHoles: [
+      "C1", "D1", "E1", "C2", "E2",
+      "A3", "B3", "F3", "G3", "A4", "G4",
+      "A5", "B5", "C5", "E5", "F5", "G5",
+      "C6", "D6", "E6", "C7", "D7", "E7",
+    ],
+    solution: PLUS_SOLUTION,
+  },
+  cross: {
+    key: "cross",
+    label: "Cross",
+    title: "Cross solitaire",
+    eyebrow: "The Cross board",
+    intro: "Follow 5 jumps to finish with one marble at D4.",
+    playableHoles: CLASSIC_HOLES,
+    emptyHoles: [
+      "C1", "D1", "E1", "C2", "E2",
+      "A3", "B3", "F3", "G3",
+      "A4", "B4", "C4", "E4", "F4", "G4",
+      "A5", "B5", "C5", "E5", "F5", "G5",
+      "C6", "D6", "E6", "C7", "D7", "E7",
+    ],
+    solution: CROSS_SOLUTION,
   },
 };
 
