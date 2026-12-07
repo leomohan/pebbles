@@ -36,6 +36,15 @@ test("the English cross has 33 holes and starts with 32 marbles", () => {
   assert.equal(board.has(CENTER), false);
 });
 
+test("every starting vacancy is part of its variant's board", () => {
+  for (const [key, variant] of Object.entries(VARIANTS)) {
+    assert.ok(
+      variant.emptyHoles.every((hole) => variant.playableHoles.includes(hole)),
+      `${key} has a starting vacancy outside its board`,
+    );
+  }
+});
+
 test("all 31 listed jumps are legal and finish with one marble at D4", () => {
   const finalBoard = playSolution();
   assert.equal(SOLUTION.length, 31);
@@ -130,11 +139,18 @@ test("the Arrow setup solves its 17-marble start in 16 jumps", () => {
 test("the Pyramid setup solves its 16-marble start in 15 jumps", () => {
   const initialBoard = createInitialBoard("pyramid");
   const finalBoard = playSolution("pyramid");
-  assert.equal(VARIANTS.pyramid.playableHoles.length, 33);
+  assert.deepEqual(VARIANTS.pyramid.playableHoles, [
+    "D1",
+    "D2", "E2",
+    "C3", "D3", "E3",
+    "B4", "C4", "D4", "E4", "F4",
+    "A5", "B5", "C5", "D5", "E5", "F5", "G5",
+    "C6", "E6",
+  ]);
   assert.equal(initialBoard.size, 16);
   assert.deepEqual(
     VARIANTS.pyramid.playableHoles.filter((hole) => !initialBoard.has(hole)).sort(),
-    ["A3", "A4", "B3", "C1", "C2", "C6", "C7", "D1", "D6", "D7", "E1", "E2", "E6", "E7", "F3", "G3", "G4"],
+    ["C6", "D1", "E2", "E6"],
   );
   assert.equal(PYRAMID_SOLUTION.length, 15);
   assert.equal(finalBoard.size, 1);
