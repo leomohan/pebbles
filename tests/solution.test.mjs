@@ -4,6 +4,7 @@ import {
   CENTER,
   COLUMNS,
   OCTAGON_SOLUTION,
+  SQUARE_SOLUTION,
   SOLUTION,
   VARIANTS,
   applyMove,
@@ -42,6 +43,20 @@ test("the Octagon setup has 37 holes and solves its 29-marble start in 28 jumps"
     ["A3", "A5", "C1", "C7", "E1", "E7", "G3", "G5"],
   );
   assert.equal(OCTAGON_SOLUTION.length, 28);
+  assert.equal(finalBoard.size, 1);
+  assert.deepEqual([...finalBoard], [CENTER]);
+});
+
+test("the Square setup has 25 marbles and solves in 24 jumps at the center", () => {
+  const initialBoard = createInitialBoard("square");
+  const finalBoard = playSolution("square");
+  assert.equal(VARIANTS.square.playableHoles.length, 37);
+  assert.equal(initialBoard.size, 25);
+  assert.deepEqual(
+    VARIANTS.square.playableHoles.filter((hole) => !initialBoard.has(hole)).sort(),
+    ["A3", "A4", "A5", "C1", "C7", "D1", "D7", "E1", "E7", "G3", "G4", "G5"],
+  );
+  assert.equal(SQUARE_SOLUTION.length, 24);
   assert.equal(finalBoard.size, 1);
   assert.deepEqual([...finalBoard], [CENTER]);
 });
