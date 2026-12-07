@@ -402,3 +402,33 @@ function makeHoles(columns, boardSize, isHole) {
   }
   return holes;
 }
+
+const DIRECTIONS = [[0, -2], [0, 2], [-2, 0], [2, 0]];
+
+export function legalMovesFrom(board, from, variant = "classic") {
+  const config = getVariant(variant);
+  if (!board.has(from)) return [];
+  const { column, row } = parseCoordinate(from);
+  const columnIndex = COLUMNS.indexOf(column);
+  const moves = [];
+  for (const [dc, dr] of DIRECTIONS) {
+    const toColumn = COLUMNS[columnIndex + dc];
+    const toRow = row + dr;
+    if (!toColumn || toRow < 1 || toRow > 9) continue;
+    const to = `${toColumn}${toRow}`;
+    const over = `${COLUMNS[columnIndex + dc / 2]}${row + dr / 2}`;
+    if (
+      config.playableHoles.includes(to)
+      && config.playableHoles.includes(over)
+      && board.has(over)
+      && !board.has(to)
+    ) {
+      moves.push({ from, over, to });
+    }
+  }
+  return moves;
+}
+
+export function legalMoves(board, variant = "classic") {
+  return [...board].flatMap((hole) => legalMovesFrom(board, hole, variant));
+}
