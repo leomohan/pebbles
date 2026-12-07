@@ -39,7 +39,7 @@ const holes = new Map();
 
 function readVariantFromHash() {
   const key = window.location.hash.slice(1);
-  return ["octagon", "square", "galaxy"].includes(key) ? key : "classic";
+  return ["octagon", "square", "galaxy", "diamond"].includes(key) ? key : "classic";
 }
 
 function coordinateLabel(move) {

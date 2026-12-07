@@ -40,10 +40,20 @@ const GALAXY_STEPS = [
   ["A3", "C3"], ["C2", "C4"], ["C4", "E4"], ["F4", "D4"],
 ];
 
+const DIAMOND_STEPS = [
+  ["D2", "D4"], ["B3", "D3"], ["C5", "A5"], ["E3", "E1"],
+  ["E5", "E7"], ["E1", "C1"], ["A5", "A3"], ["C4", "A4"],
+  ["A3", "A5"], ["E4", "C4"], ["G4", "E4"], ["E7", "C7"],
+  ["C7", "C5"], ["D5", "B5"], ["A5", "C5"], ["C5", "C3"],
+  ["C3", "E3"], ["F3", "D3"], ["C1", "C3"], ["C3", "E3"],
+  ["E3", "E5"], ["F5", "D5"], ["D6", "D4"],
+];
+
 export const CLASSIC_SOLUTION = makeSolution(CLASSIC_STEPS);
 export const OCTAGON_SOLUTION = makeSolution(OCTAGON_STEPS);
 export const SQUARE_SOLUTION = makeSolution(SQUARE_STEPS);
 export const GALAXY_SOLUTION = makeSolution(GALAXY_STEPS);
+export const DIAMOND_SOLUTION = makeSolution(DIAMOND_STEPS);
 export const SOLUTION = CLASSIC_SOLUTION;
 
 const CLASSIC_HOLES = makeHoles((column, row) => (
@@ -100,6 +110,16 @@ export const VARIANTS = {
     playableHoles: GALAXY_HOLES,
     emptyHoles: ["E1", "C2", "A3", "F3", "B5", "G5", "E6", "C7"],
     solution: GALAXY_SOLUTION,
+  },
+  diamond: {
+    key: "diamond",
+    label: "Diamond",
+    title: "Diamond 7x7",
+    eyebrow: "The Diamond 7x7 board",
+    intro: "Start with the center empty. Follow 23 jumps to finish with one marble at D4.",
+    playableHoles: GALAXY_HOLES,
+    emptyHoles: ["C1", "E1", "A3", "G3", "D4", "A5", "G5", "C7", "E7"],
+    solution: DIAMOND_SOLUTION,
   },
 };
 
