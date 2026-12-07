@@ -6,6 +6,7 @@ import {
   DIAMOND_SOLUTION,
   GALAXY_SOLUTION,
   OCTAGON_SOLUTION,
+  SKULL_SOLUTION,
   SQUARE_SOLUTION,
   SOLUTION,
   VARIANTS,
@@ -87,6 +88,20 @@ test("the Diamond 7x7 setup solves its 24-marble start in 23 jumps", () => {
     ["A3", "A5", "C1", "C7", "D4", "E1", "E7", "G3", "G5"],
   );
   assert.equal(DIAMOND_SOLUTION.length, 23);
+  assert.equal(finalBoard.size, 1);
+  assert.deepEqual([...finalBoard], [CENTER]);
+});
+
+test("the Skull setup solves its 25-marble start in 24 jumps", () => {
+  const initialBoard = createInitialBoard("skull");
+  const finalBoard = playSolution("skull");
+  assert.equal(VARIANTS.skull.playableHoles.length, 33);
+  assert.equal(initialBoard.size, 25);
+  assert.deepEqual(
+    VARIANTS.skull.playableHoles.filter((hole) => !initialBoard.has(hole)).sort(),
+    ["A3", "A4", "A5", "C4", "E4", "G3", "G4", "G5"],
+  );
+  assert.equal(SKULL_SOLUTION.length, 24);
   assert.equal(finalBoard.size, 1);
   assert.deepEqual([...finalBoard], [CENTER]);
 });

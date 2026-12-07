@@ -49,11 +49,21 @@ const DIAMOND_STEPS = [
   ["E3", "E5"], ["F5", "D5"], ["D6", "D4"],
 ];
 
+const SKULL_STEPS = [
+  ["C2", "C4"], ["E2", "C2"], ["C1", "C3"], ["E1", "C1"],
+  ["C3", "A3"], ["E3", "G3"], ["C4", "E4"], ["B5", "B3"],
+  ["A3", "C3"], ["F5", "F3"], ["G3", "E3"], ["E4", "E2"],
+  ["D5", "F5"], ["C6", "C4"], ["C4", "C2"], ["C1", "C3"],
+  ["C3", "E3"], ["E2", "E4"], ["E7", "E5"], ["E4", "E6"],
+  ["C7", "E7"], ["E7", "E5"], ["F5", "D5"], ["D6", "D4"],
+];
+
 export const CLASSIC_SOLUTION = makeSolution(CLASSIC_STEPS);
 export const OCTAGON_SOLUTION = makeSolution(OCTAGON_STEPS);
 export const SQUARE_SOLUTION = makeSolution(SQUARE_STEPS);
 export const GALAXY_SOLUTION = makeSolution(GALAXY_STEPS);
 export const DIAMOND_SOLUTION = makeSolution(DIAMOND_STEPS);
+export const SKULL_SOLUTION = makeSolution(SKULL_STEPS);
 export const SOLUTION = CLASSIC_SOLUTION;
 
 const CLASSIC_HOLES = makeHoles((column, row) => (
@@ -120,6 +130,16 @@ export const VARIANTS = {
     playableHoles: GALAXY_HOLES,
     emptyHoles: ["C1", "E1", "A3", "G3", "D4", "A5", "G5", "C7", "E7"],
     solution: DIAMOND_SOLUTION,
+  },
+  skull: {
+    key: "skull",
+    label: "Skull",
+    title: "Skull solitaire",
+    eyebrow: "The Skull board",
+    intro: "Start with eight open holes. Follow 24 jumps to finish with one marble at D4.",
+    playableHoles: GALAXY_HOLES,
+    emptyHoles: ["A3", "A4", "A5", "C4", "E4", "G3", "G4", "G5"],
+    solution: SKULL_SOLUTION,
   },
 };
 
