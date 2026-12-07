@@ -2,7 +2,7 @@ export const COLUMNS = "ABCDEFG";
 export const BOARD_SIZE = 7;
 export const CENTER = "D4";
 
-export const SOLUTION = [
+const CLASSIC_STEPS = [
   ["D6", "D4"], ["D3", "D5"], ["D1", "D3"], ["F4", "D4"], ["D4", "D2"],
   ["F3", "D3"], ["E1", "E3"], ["C2", "E2"], ["C4", "C2"], ["C1", "C3"],
   ["C6", "C4"], ["E5", "C5"], ["C4", "C6"], ["A5", "C5"], ["A3", "A5"],
@@ -10,16 +10,63 @@ export const SOLUTION = [
   ["D3", "F3"], ["G5", "G3"], ["G3", "E3"], ["E2", "E4"], ["E4", "E6"],
   ["E7", "E5"], ["F5", "D5"], ["D5", "B5"], ["A5", "C5"], ["C6", "C4"],
   ["B4", "D4"],
-].map(([from, to]) => ({
-  from,
-  over: coordinateBetween(from, to),
-  to,
-}));
+];
 
-export function isPlayable(hole) {
-  const { column, row } = parseCoordinate(hole);
-  const x = COLUMNS.indexOf(column);
-  return (x >= 2 && x <= 4) || (row >= 3 && row <= 5);
+const OCTAGON_STEPS = [
+  ["C3", "C1"], ["E3", "E1"], ["C5", "C7"], ["E5", "G5"],
+  ["G5", "G3"], ["F3", "F5"], ["F6", "F4"], ["C7", "E7"],
+  ["E7", "E5"], ["D5", "F5"], ["F5", "F3"], ["G3", "E3"],
+  ["E4", "E2"], ["E1", "E3"], ["E3", "C3"], ["C4", "C2"],
+  ["C1", "C3"], ["A4", "C4"], ["B2", "B4"], ["C4", "A4"],
+  ["B6", "B4"], ["A4", "C4"], ["C4", "C2"], ["C2", "E2"],
+  ["F2", "D2"], ["D1", "D3"], ["D3", "D5"], ["D6", "D4"],
+];
+
+export const CLASSIC_SOLUTION = makeSolution(CLASSIC_STEPS);
+export const OCTAGON_SOLUTION = makeSolution(OCTAGON_STEPS);
+export const SOLUTION = CLASSIC_SOLUTION;
+
+const CLASSIC_HOLES = makeHoles((column, row) => (
+  (column >= 2 && column <= 4) || (row >= 3 && row <= 5)
+));
+const OCTAGON_HOLES = makeHoles((column, row) => {
+  if (row === 1 || row === 7) return column >= 2 && column <= 4;
+  if (row === 2 || row === 6) return column >= 1 && column <= 5;
+  return true;
+});
+
+export const VARIANTS = {
+  classic: {
+    key: "classic",
+    label: "Classic",
+    title: "Peg solitaire",
+    eyebrow: "The English board",
+    intro: "Start with the center empty. Follow the jumps and bring the last marble home.",
+    playableHoles: CLASSIC_HOLES,
+    emptyHoles: ["D4"],
+    solution: CLASSIC_SOLUTION,
+  },
+  octagon: {
+    key: "octagon",
+    label: "Octagon",
+    title: "Octagon solitaire",
+    eyebrow: "The Octagon board",
+    intro: "Start with the eight corner holes empty. Follow the jumps to leave one marble at the center.",
+    playableHoles: OCTAGON_HOLES,
+    emptyHoles: ["C1", "E1", "A3", "G3", "A5", "G5", "C7", "E7"],
+    solution: OCTAGON_SOLUTION,
+  },
+};
+
+export function getVariant(variant = "classic") {
+  if (typeof variant === "object" && variant?.playableHoles) return variant;
+  const config = VARIANTS[variant];
+  if (!config) throw new Error(`Unknown board variant: ${variant}`);
+  return config;
+}
+
+export function isPlayable(hole, variant = "classic") {
+  return getVariant(variant).playableHoles.includes(hole);
 }
 
 export function parseCoordinate(hole) {
@@ -40,19 +87,13 @@ export function coordinateBetween(from, to) {
   throw new Error(`Jump must be exactly two holes in a straight line: ${from} to ${to}`);
 }
 
-export function createInitialBoard() {
-  const board = new Set();
-  for (let row = 1; row <= BOARD_SIZE; row += 1) {
-    for (const column of COLUMNS) {
-      const hole = `${column}${row}`;
-      if (isPlayable(hole) && hole !== CENTER) board.add(hole);
-    }
-  }
-  return board;
+export function createInitialBoard(variant = "classic") {
+  const config = getVariant(variant);
+  return new Set(config.playableHoles.filter((hole) => !config.emptyHoles.includes(hole)));
 }
 
-export function applyMove(board, move) {
-  if (![move.from, move.over, move.to].every(isPlayable)) {
+export function applyMove(board, move, variant = "classic") {
+  if (![move.from, move.over, move.to].every((hole) => isPlayable(hole, variant))) {
     throw new Error("A jump must use three playable holes.");
   }
   if (!board.has(move.from) || !board.has(move.over) || board.has(move.to)) {
@@ -65,6 +106,28 @@ export function applyMove(board, move) {
   return next;
 }
 
-export function playSolution() {
-  return SOLUTION.reduce((board, move) => applyMove(board, move), createInitialBoard());
+export function playSolution(variant = "classic") {
+  const config = getVariant(variant);
+  return config.solution.reduce(
+    (board, move) => applyMove(board, move, config),
+    createInitialBoard(config),
+  );
+}
+
+function makeSolution(steps) {
+  return steps.map(([from, to]) => ({
+    from,
+    over: coordinateBetween(from, to),
+    to,
+  }));
+}
+
+function makeHoles(isHole) {
+  const holes = [];
+  for (let row = 1; row <= BOARD_SIZE; row += 1) {
+    for (let column = 0; column < COLUMNS.length; column += 1) {
+      if (isHole(column, row)) holes.push(`${COLUMNS[column]}${row}`);
+    }
+  }
+  return holes;
 }

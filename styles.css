@@ -47,6 +47,24 @@ button { color: inherit; }
 
 .wordmark span { color: var(--accent); }
 .site-header p, footer p { margin: 0; color: var(--muted); font-size: .78rem; letter-spacing: .04em; }
+.home-button, .site-nav a {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(246, 232, 201, .16);
+  border-radius: 6px;
+  color: #e1d0b8;
+  font-size: .76rem;
+  text-decoration: none;
+  transition: background .16s ease, border-color .16s ease, color .16s ease;
+}
+.home-button { gap: 7px; padding: 0 12px; }
+.home-button span { color: var(--accent); font-size: 1.1rem; }
+.site-nav { display: flex; align-items: center; gap: 6px; }
+.site-nav a { padding: 0 13px; border-color: transparent; }
+.home-button:hover, .site-nav a:hover { border-color: rgba(232, 186, 114, .45); background: rgba(255, 242, 219, .07); color: var(--cream); }
+.site-nav a[aria-current="page"] { border-color: rgba(232, 186, 114, .5); background: rgba(232, 186, 114, .12); color: var(--cream); }
 
 .intro { max-width: 680px; margin: 66px auto 34px; text-align: center; }
 .eyebrow { margin: 0 0 10px; color: var(--accent); font-size: .67rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
@@ -151,8 +169,9 @@ footer { padding: 0 0 28px; text-align: center; }
 
 @media (max-width: 620px) {
   .site-header, main, footer { width: min(100% - 28px, 1020px); }
-  .site-header { padding-block: 18px; }
-  .site-header p { max-width: 160px; font-size: .68rem; text-align: right; }
+  .site-header { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding-block: 16px; }
+  .site-nav { grid-column: 1 / -1; justify-self: center; }
+  .home-button, .site-nav a { min-height: 35px; }
   .intro { margin: 48px auto 29px; }
   .intro-copy { max-width: 340px; font-size: .88rem; }
   .board-frame { padding: 12px 9px; border-radius: 9px; }
@@ -184,8 +203,9 @@ footer { padding: 0 0 28px; text-align: center; }
 }
 
 @media (max-width: 290px) {
-  .site-header { align-items: flex-start; flex-direction: column; gap: 7px; }
-  .site-header p { max-width: none; text-align: left; }
+  .site-header { gap: 8px; }
+  .wordmark { font-size: 1.3rem; }
+  .home-button, .site-nav a { padding-inline: 8px; font-size: .68rem; }
   .controls { grid-template-columns: 1fr 1fr; }
   .step-controls { grid-column: 1 / -1; grid-row: 1; gap: 4px; justify-self: center; }
   .secondary { grid-column: 1; grid-row: 2; }
