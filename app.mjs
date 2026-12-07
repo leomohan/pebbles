@@ -73,9 +73,14 @@ function makeBoard() {
       const coordinate = `${column}${row}`;
       const cell = document.createElement("div");
       if (variant.playableHoles.includes(coordinate)) {
-        cell.className = "hole";
+        const isStartingEmpty = variant.emptyHoles.includes(coordinate);
+        cell.className = isStartingEmpty ? "hole starting-empty" : "hole";
         cell.dataset.hole = coordinate;
         cell.setAttribute("role", "img");
+        cell.setAttribute(
+          "aria-label",
+          `${coordinate}, ${isStartingEmpty ? "starting empty hole" : "marble"}`,
+        );
         const marble = document.createElement("span");
         marble.className = "marble";
         marble.setAttribute("aria-hidden", "true");
@@ -125,7 +130,9 @@ function render() {
     cell.classList.toggle("from-hole", activeMove.from === coordinate);
     cell.classList.toggle("over-hole", activeMove.over === coordinate);
     cell.classList.toggle("to-hole", activeMove.to === coordinate);
-    cell.setAttribute("aria-label", `${coordinate}, ${board.has(coordinate) ? "marble" : "empty"}`);
+    const state = board.has(coordinate) ? "marble" : "empty";
+    const startingHole = cell.classList.contains("starting-empty") ? ", starting empty hole" : "";
+    cell.setAttribute("aria-label", `${coordinate}, ${state}${startingHole}`);
   }
 
   for (const button of moveList.querySelectorAll(".move-step")) {

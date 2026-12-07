@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#21150f">
+    <meta name="theme-color" content="#17162f">
     <meta name="description" content="Follow animated, step-by-step peg solitaire solutions.">
     <title>Pebbles — Peg solitaire, solved</title>
     <link rel="stylesheet" href="styles.css">
@@ -43,6 +43,10 @@
 
         <div class="board-frame" id="board-frame">
           <div class="board-labels" id="board" role="group" aria-label="Classic board, rows 1 through 7 and columns A through G"></div>
+        </div>
+        <div class="board-legend" aria-label="Board legend">
+          <span><i class="legend-swatch starting-hole-swatch" aria-hidden="true"></i> Starting empty hole</span>
+          <span><i class="legend-swatch outside-hole-swatch" aria-hidden="true"></i> Not on this board</span>
         </div>
 
         <div class="controls" aria-label="Solution playback controls">
