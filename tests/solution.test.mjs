@@ -239,3 +239,25 @@ test("rejects a jump from an empty source or onto an occupied hole", () => {
   assert.throws(() => applyMove(board, { from: "D4", over: "D5", to: "D6" }), /Illegal jump/);
   assert.throws(() => applyMove(board, { from: "D3", over: "D2", to: "D1" }), /Illegal jump/);
 });
+
+test("legal move finder matches the four opening jumps of the Classic board", async () => {
+  const { legalMoves } = await import("../solution.mjs");
+  const moves = legalMoves(createInitialBoard("classic"), "classic")
+    .map((move) => `${move.from}-${move.to}`)
+    .sort();
+  assert.deepEqual(moves, ["B4-D4", "D2-D4", "D6-D4", "F4-D4"]);
+});
+
+test("every published solution step is among the legal moves at that point", async () => {
+  const { legalMoves, getVariant } = await import("../solution.mjs");
+  for (const key of Object.keys(VARIANTS)) {
+    const variant = getVariant(key);
+    let board = createInitialBoard(variant);
+    for (const move of variant.solution) {
+      const options = legalMoves(board, variant).map((m) => `${m.from}-${m.over}-${m.to}`);
+      assert.ok(options.includes(`${move.from}-${move.over}-${move.to}`), `${key}: ${move.from}-${move.to}`);
+      board = applyMove(board, move, variant);
+    }
+    assert.equal(legalMoves(board, variant).length, 0, `${key} ends with no moves left`);
+  }
+});
