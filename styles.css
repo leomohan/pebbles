@@ -65,7 +65,7 @@ button { color: inherit; }
 }
 .home-button { gap: 7px; padding: 0 12px; }
 .home-button span { color: var(--mint); font-size: 1.1rem; }
-.site-nav { display: flex; align-items: center; gap: 6px; }
+.site-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; min-width: 0; }
 .site-nav a { padding: 0 13px; border-color: transparent; }
 .home-button:hover, .site-nav a:hover { border-color: rgba(97, 243, 215, .62); background: rgba(97, 243, 215, .1); color: var(--cream); }
 .site-nav a[aria-current="page"] { border-color: rgba(255, 107, 167, .72); background: rgba(255, 107, 167, .15); color: var(--cream); }
@@ -190,6 +190,11 @@ h2 { font-size: clamp(1.75rem, 4vw, 2.45rem); }
 .note strong { color: var(--cream); }
 footer { padding: 0 0 28px; text-align: center; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
+
+@media (max-width: 900px) {
+  .site-header { display: grid; grid-template-columns: 1fr auto; gap: 12px; }
+  .site-nav { grid-column: 1 / -1; justify-self: center; }
+}
 
 @media (max-width: 620px) {
   .site-header, main, footer { width: min(100% - 28px, 1020px); }
