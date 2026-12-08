@@ -7,7 +7,7 @@ import {
 } from "./solution.mjs";
 
 const VARIANT_KEYS = [
-  "classic", "octagon", "square", "galaxy", "diamond", "skull", "arrow", "pyramid", "plus", "cross",
+  "classic", "octagon", "square", "galaxy", "diamond", "diamond41", "skull", "arrow", "pyramid", "plus", "cross",
   "french", "german", "asymmetric",
 ];
 const MODES = ["learn", "play"];

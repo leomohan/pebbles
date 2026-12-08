@@ -261,3 +261,13 @@ test("every published solution step is among the legal moves at that point", asy
     assert.equal(legalMoves(board, variant).length, 0, `${key} ends with no moves left`);
   }
 });
+
+test("the 41-hole Diamond solves its 40-marble start in 39 jumps at C5", async () => {
+  const { getVariant } = await import("../solution.mjs");
+  const variant = getVariant("diamond41");
+  assert.equal(variant.playableHoles.length, 41);
+  assert.equal(createInitialBoard(variant).size, 40);
+  assert.equal(variant.solution.length, 39);
+  const finalBoard = playSolution(variant);
+  assert.deepEqual([...finalBoard], ["C5"]);
+});
