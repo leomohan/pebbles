@@ -120,6 +120,18 @@ const GERMAN_STEPS = [
   ["D6", "F6"], ["F6", "H6"], ["H6", "H4"], ["H4", "F4"], ["F3", "F5"],
   ["F5", "D5"], ["A5", "C5"], ["C5", "E5"],
 ];
+// 41-hole Diamond: vacate G5, finish at C5 (26 moves / 39 jumps). From George Bell's
+// catalogue of all shortest solutions, gibell.net/pegsolitaire/Catalogs/Diamond41.
+const DIAMOND41_STEPS = [
+  ["G3", "G5"], ["G6", "G4"], ["E6", "G6"], ["F8", "F6"], ["D7", "F7"],
+  ["E9", "E7"], ["D5", "D7"], ["B6", "D6"], ["C4", "C6"], ["C6", "E6"],
+  ["E6", "E8"], ["E4", "C4"], ["D2", "D4"], ["F3", "D3"], ["D3", "D5"],
+  ["D8", "D6"], ["G7", "E7"], ["E1", "E3"], ["B4", "D4"], ["F5", "F3"],
+  ["F2", "F4"], ["D5", "D3"], ["D3", "F3"], ["F3", "F5"], ["F5", "F7"],
+  ["F7", "D7"], ["H4", "F4"], ["A5", "C5"], ["I5", "G5"], ["H6", "F6"],
+  ["C7", "E7"], ["E8", "E6"], ["E6", "G6"], ["G6", "G4"], ["G4", "E4"],
+  ["E4", "E6"], ["E6", "C6"], ["C6", "C4"], ["C3", "C5"],
+];
 export const CLASSIC_SOLUTION = makeSolution(CLASSIC_STEPS);
 export const OCTAGON_SOLUTION = makeSolution(OCTAGON_STEPS);
 export const SQUARE_SOLUTION = makeSolution(SQUARE_STEPS);
@@ -133,6 +145,7 @@ export const CROSS_SOLUTION = makeSolution(CROSS_STEPS);
 export const ASYMMETRIC_SOLUTION = makeSolution(ASYMMETRIC_STEPS);
 export const FRENCH_SOLUTION = makeSolution(FRENCH_STEPS);
 export const GERMAN_SOLUTION = makeSolution(GERMAN_STEPS);
+export const DIAMOND41_SOLUTION = makeSolution(DIAMOND41_STEPS);
 export const SOLUTION = CLASSIC_SOLUTION;
 
 const CLASSIC_HOLES = makeHoles(STANDARD_COLUMNS, STANDARD_BOARD_SIZE, (column, row) => (
@@ -170,6 +183,9 @@ const FRENCH_HOLES = makeHoles(STANDARD_COLUMNS, STANDARD_BOARD_SIZE, (column, r
 });
 const GERMAN_HOLES = makeHoles(COLUMNS, 9, (column, row) => (
   (row <= 3 || row >= 7) ? column >= 3 && column <= 5 : true
+));
+const DIAMOND41_HOLES = makeHoles(COLUMNS, 9, (column, row) => (
+  Math.abs(column - 4) + Math.abs(row - 5) <= 4
 ));
 const ASYMMETRIC_COLUMNS = "ABCDEFGH";
 const ASYMMETRIC_HOLES = makeHoles(ASYMMETRIC_COLUMNS, 8, (column, row) => (
@@ -219,13 +235,28 @@ export const VARIANTS = {
   },
   diamond: {
     key: "diamond",
-    label: "Diamond",
+    label: "Diamond 7x7",
     title: "Diamond 7x7",
     eyebrow: "The Diamond 7x7 board",
     intro: "Start with the center empty. Follow 23 jumps to finish with one marble at D4.",
     playableHoles: GALAXY_HOLES,
     emptyHoles: ["C1", "E1", "A3", "G3", "D4", "A5", "G5", "C7", "E7"],
     solution: DIAMOND_SOLUTION,
+  },
+  diamond41: {
+    key: "diamond41",
+    label: "Diamond 41",
+    title: "Diamond solitaire",
+    eyebrow: "The 41-hole Diamond board",
+    intro: "With the center empty this board can never end on one marble, so start at G5. Follow 39 jumps to finish at C5.",
+    target: "C5",
+    targetLabel: "the mirror of the starting hole",
+    playableHoles: DIAMOND41_HOLES,
+    columns: COLUMNS,
+    boardSize: 9,
+    center: "E5",
+    emptyHoles: ["G5"],
+    solution: DIAMOND41_SOLUTION,
   },
   skull: {
     key: "skull",
